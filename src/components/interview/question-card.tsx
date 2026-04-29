@@ -37,19 +37,19 @@ export function QuestionCard({
 }: QuestionCardProps) {
   const progress = ((index + 1) / total) * 100;
   return (
-    <Card className="border-muted-foreground/10">
-      <CardHeader className="space-y-4">
+    <Card>
+      <CardHeader className="space-y-5">
         <div className="flex items-center justify-between">
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="secondary">{CATEGORY_LABEL[category]}</Badge>
-            <Badge variant="outline">{DIFFICULTY_LABEL[difficulty]}</Badge>
+          <div className="flex items-center gap-2">
+            <Badge variant="default">{CATEGORY_LABEL[category]}</Badge>
+            <Badge variant="secondary">{DIFFICULTY_LABEL[difficulty]}</Badge>
           </div>
-          <span className="text-xs font-medium text-muted-foreground">
-            Question {index + 1} of {total}
+          <span className="eyebrow text-muted-foreground">
+            № {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
         </div>
         <Progress value={progress} />
-        <CardTitle className="text-xl leading-relaxed sm:text-2xl">
+        <CardTitle className="font-serif text-2xl leading-snug tracking-tight sm:text-[1.75rem]">
           {prompt}
         </CardTitle>
       </CardHeader>

@@ -1,79 +1,82 @@
-import {
-  Briefcase,
-  ListChecks,
-  MessageSquareText,
-  ScanSearch,
-  Target,
-  UserCog,
-} from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { IssueNumeral } from "@/components/brand/asterism";
 
 const FEATURES = [
   {
-    icon: MessageSquareText,
-    title: "Behavioral (STAR)",
-    body: "Open-ended past-experience questions, evaluated component-by-component against Situation, Task, Action, Result.",
+    n: 1,
+    title: "Behavioral",
+    italic: "STAR-format past experience",
+    body: "Open-ended questions about prior work, evaluated component-by-component against Situation, Task, Action, and Result.",
   },
   {
-    icon: ListChecks,
-    title: "Case questions",
-    body: "Strategy and product scenarios that reward structured thinking, explicit assumptions, and a clear recommendation.",
+    n: 2,
+    title: "Case",
+    italic: "Strategy & product scenarios",
+    body: "Business prompts that reward structured thinking, explicit assumptions, and a recommendation that earns its conclusion.",
   },
   {
-    icon: ScanSearch,
-    title: "Situational judgment",
-    body: "Hypothetical workplace dilemmas to sharpen your reasoning about stakeholders and trade-offs.",
+    n: 3,
+    title: "Situational",
+    italic: "Workplace dilemmas",
+    body: "Hypotheticals that probe judgment, stakeholder awareness, and reasoning about trade-offs under ambiguity.",
   },
   {
-    icon: Briefcase,
-    title: "Job-description tailored",
-    body: "Paste a JD and get questions that probe the specific responsibilities and skills the role requires.",
+    n: 4,
+    title: "Job-tailored",
+    italic: "Bring the description",
+    body: "Paste a job description and every question becomes specific to its responsibilities, required skills, and seniority.",
   },
   {
-    icon: Target,
+    n: 5,
     title: "Detailed feedback",
-    body: "Strengths, improvements, an overall score, and a model strong answer — for every question you submit.",
+    italic: "Strengths, gaps, a model answer",
+    body: "Each answer returns an overall score, what landed, what was missed, and a sample of how a strong response reads.",
   },
   {
-    icon: UserCog,
-    title: "Personalized to you",
-    body: "Reads your CLAUDE.md to tailor questions and feedback to your industry, level, and goals.",
+    n: 6,
+    title: "Personalized",
+    italic: "Composed for you",
+    body: "Reads your CLAUDE.md to tailor questions and feedback to your industry, experience level, and stated career goals.",
   },
 ];
 
 export function Features() {
   return (
-    <section id="features" className="border-t bg-muted/30">
-      <div className="mx-auto max-w-6xl px-6 py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight">
-            Built for the interview that matters
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            Every question and every piece of feedback is generated for you,
-            not pulled from a static bank.
-          </p>
+    <section id="features" className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-8 py-24">
+        <div className="mb-16 grid grid-cols-12 items-end gap-y-6">
+          <div className="col-span-12 sm:col-span-4">
+            <span className="eyebrow text-muted-foreground">Contents</span>
+          </div>
+          <div className="col-span-12 sm:col-span-8">
+            <h2 className="font-serif text-3xl leading-tight tracking-tight sm:text-4xl">
+              Six entries, one studio. <span className="serif-italic">Built for the interview that matters.</span>
+            </h2>
+          </div>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(({ icon: Icon, title, body }) => (
-            <Card key={title} className="border-muted-foreground/10">
-              <CardHeader>
-                <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <CardTitle className="text-lg">{title}</CardTitle>
-                <CardDescription>{body}</CardDescription>
-              </CardHeader>
-              <CardContent />
-            </Card>
+
+        <ol className="divide-y divide-border border-y border-border">
+          {FEATURES.map(({ n, title, italic, body }) => (
+            <li
+              key={n}
+              className="grid grid-cols-12 items-start gap-x-6 gap-y-3 py-8 transition-colors hover:bg-card/40"
+            >
+              <div className="col-span-2 sm:col-span-1">
+                <IssueNumeral n={n} className="h-9 w-9 text-foreground" />
+              </div>
+              <div className="col-span-10 sm:col-span-4">
+                <h3 className="font-serif text-2xl leading-snug tracking-tight">
+                  {title}
+                </h3>
+                <p className="serif-italic mt-1 text-sm text-muted-foreground">
+                  {italic}
+                </p>
+              </div>
+              <p className="col-span-12 font-serif text-base leading-relaxed text-foreground/80 sm:col-span-7">
+                {body}
+              </p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

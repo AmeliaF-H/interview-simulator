@@ -1,35 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: oklch(1 0 0);
-  --color-foreground: oklch(0.145 0 0);
+  /* Editorial cream/ink palette inspired by LUMIÈRE ARCHIVE */
+  --color-background: oklch(0.965 0.008 85);
+  --color-foreground: oklch(0.18 0.012 60);
 
-  --color-card: oklch(1 0 0);
-  --color-card-foreground: oklch(0.145 0 0);
+  --color-card: oklch(0.985 0.006 85);
+  --color-card-foreground: oklch(0.18 0.012 60);
 
-  --color-popover: oklch(1 0 0);
-  --color-popover-foreground: oklch(0.145 0 0);
+  --color-popover: oklch(0.985 0.006 85);
+  --color-popover-foreground: oklch(0.18 0.012 60);
 
-  --color-primary: oklch(0.55 0.18 264);
-  --color-primary-foreground: oklch(0.985 0 0);
+  /* Primary = ink */
+  --color-primary: oklch(0.16 0.012 60);
+  --color-primary-foreground: oklch(0.965 0.008 85);
 
-  --color-secondary: oklch(0.97 0 0);
-  --color-secondary-foreground: oklch(0.205 0 0);
+  --color-secondary: oklch(0.94 0.008 85);
+  --color-secondary-foreground: oklch(0.18 0.012 60);
 
-  --color-muted: oklch(0.97 0 0);
-  --color-muted-foreground: oklch(0.45 0 0);
+  --color-muted: oklch(0.93 0.008 85);
+  --color-muted-foreground: oklch(0.45 0.012 60);
 
-  --color-accent: oklch(0.97 0 0);
-  --color-accent-foreground: oklch(0.205 0 0);
+  --color-accent: oklch(0.92 0.012 85);
+  --color-accent-foreground: oklch(0.18 0.012 60);
 
-  --color-destructive: oklch(0.577 0.245 27.325);
-  --color-destructive-foreground: oklch(0.985 0 0);
+  /* Editorial accent (faded sky, used very sparingly) */
+  --color-ink-blue: oklch(0.55 0.10 235);
+  --color-ink-blue-soft: oklch(0.86 0.045 230);
 
-  --color-border: oklch(0.92 0 0);
-  --color-input: oklch(0.92 0 0);
-  --color-ring: oklch(0.55 0.18 264);
+  /* Warm muted feedback colors (replace bright emerald/amber/rose) */
+  --color-sage: oklch(0.50 0.06 145);
+  --color-sage-soft: oklch(0.92 0.035 145);
+  --color-ochre: oklch(0.62 0.10 75);
+  --color-ochre-soft: oklch(0.93 0.05 80);
+  --color-brick: oklch(0.50 0.10 30);
+  --color-brick-soft: oklch(0.92 0.04 30);
 
-  --radius: 0.5rem;
+  --color-destructive: oklch(0.50 0.10 30);
+  --color-destructive-foreground: oklch(0.965 0.008 85);
+
+  --color-border: oklch(0.84 0.008 85);
+  --color-input: oklch(0.84 0.008 85);
+  --color-ring: oklch(0.16 0.012 60);
+
+  /* Type families wired to next/font CSS variables */
+  --font-mono: var(--font-mono-feature), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-serif-feature), "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-serif-feature), "EB Garamond", Georgia, "Times New Roman", serif;
+
+  --radius: 0.125rem;
 }
 
 @layer base {
@@ -40,7 +59,41 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-serif);
+    font-feature-settings: "kern", "liga", "onum";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+  /* Subtle paper-grain background pattern */
+  body {
+    background-image:
+      radial-gradient(oklch(0.18 0.012 60 / 0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+  ::selection {
+    background-color: oklch(0.16 0.012 60);
+    color: oklch(0.965 0.008 85);
+  }
+}
+
+/* Editorial helper classes */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility hairline {
+  border-color: var(--color-border);
+  border-style: solid;
+  border-width: 1px;
+}
+
+@utility serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
 }

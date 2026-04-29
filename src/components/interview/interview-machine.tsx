@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
-import { Loader2, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInterviewState } from "@/hooks/use-interview-state";
@@ -92,14 +92,17 @@ export function InterviewMachine() {
     state.questions.length > 0 && state.currentIndex === state.questions.length - 1;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {state.error && (
-        <div className="flex items-start justify-between gap-3 rounded-md border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-          <span>{state.error}</span>
+        <div className="flex items-start justify-between gap-3 border border-[color:var(--color-brick)] bg-[color:var(--color-brick-soft)] px-5 py-4">
+          <div className="space-y-1">
+            <p className="eyebrow text-[color:var(--color-brick)]">Error</p>
+            <p className="font-serif text-sm leading-relaxed">{state.error}</p>
+          </div>
           <button
             type="button"
             onClick={() => dispatch({ type: "CLEAR_ERROR" })}
-            className="text-rose-700 hover:text-rose-900"
+            className="text-[color:var(--color-brick)] hover:opacity-70"
             aria-label="Dismiss"
           >
             <X className="h-4 w-4" />
@@ -115,7 +118,7 @@ export function InterviewMachine() {
 
       {(state.step === "question" || state.step === "loading_feedback") &&
         currentQuestion && (
-          <div className="mx-auto w-full max-w-3xl space-y-6">
+          <div className="mx-auto w-full max-w-3xl space-y-8">
             <QuestionCard
               prompt={currentQuestion.prompt}
               category={currentQuestion.category}
@@ -157,11 +160,10 @@ export function InterviewMachine() {
 
 function QuestionsLoadingSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4">
-      <div className="flex items-center justify-center gap-2 py-4 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" />
-        Generating tailored questions…
-      </div>
+    <div className="mx-auto w-full max-w-2xl space-y-6">
+      <p className="eyebrow text-center text-muted-foreground">
+        Composing tailored questions…
+      </p>
       <Skeleton className="h-32 w-full" />
       <Skeleton className="h-48 w-full" />
     </div>

@@ -1,36 +1,49 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+
+import { Asterism } from "@/components/brand/asterism";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,119,198,0.18),rgba(255,255,255,0))]" />
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-6 py-24 text-center sm:py-32">
-        <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-          <Sparkles className="h-3.5 w-3.5" />
-          Powered by Anthropic Claude
+    <section className="relative">
+      <div className="mx-auto grid max-w-6xl grid-cols-12 items-end gap-y-10 px-8 pb-24 pt-24 sm:pt-32">
+        <div className="col-span-12 flex items-center justify-between sm:col-span-12">
+          <span className="eyebrow text-muted-foreground">No. 01 — Practice Edition</span>
+          <span className="eyebrow hidden text-muted-foreground sm:inline">
+            Folio · MMXXVI
+          </span>
         </div>
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
-          Practice the interview
-          <br />
-          you&apos;ll <span className="text-primary">actually</span> have.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-          AI-generated behavioral, case, and situational questions — tailored to
-          your background and the job you&apos;re targeting. Get specific feedback
-          on every answer, scored against the STAR framework.
-        </p>
-        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+
+        <div className="col-span-12 sm:col-span-9">
+          <h1 className="font-serif text-[3.25rem] font-normal leading-[0.95] tracking-tight text-foreground sm:text-[5.5rem]">
+            Practice the <span className="serif-italic">interview</span>
+            <br />
+            you&apos;ll{" "}
+            <span className="serif-italic">actually</span> have.
+          </h1>
+        </div>
+
+        <div className="col-span-12 sm:col-span-3 sm:pb-3">
+          <p className="font-serif text-base italic leading-relaxed text-muted-foreground">
+            An editorial studio for behavioral, case, and situational interviews
+            — composed by Claude, tailored to your background.
+          </p>
+        </div>
+
+        <div className="col-span-12 mt-4 flex flex-col items-start gap-6 sm:mt-8 sm:flex-row sm:items-center">
           <Button size="lg" asChild>
-            <Link href="/interview">
-              Start practicing
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <Link href="/interview">Begin a session</Link>
           </Button>
-          <Button size="lg" variant="ghost" asChild>
-            <Link href="#features">See what&apos;s inside</Link>
-          </Button>
+          <Link
+            href="#features"
+            className="eyebrow text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            See the contents →
+          </Link>
+        </div>
+
+        <div className="col-span-12 mt-16 flex items-center justify-center text-muted-foreground/60">
+          <Asterism className="h-3 w-12" />
         </div>
       </div>
     </section>

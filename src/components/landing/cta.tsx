@@ -1,22 +1,24 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+
+import { HairlineRule } from "@/components/brand/asterism";
 import { Button } from "@/components/ui/button";
 
 export function Cta() {
   return (
-    <section className="border-t">
-      <div className="mx-auto max-w-4xl px-6 py-20 text-center">
-        <h2 className="text-3xl font-semibold tracking-tight">
+    <section className="border-t border-border">
+      <div className="mx-auto max-w-3xl px-8 py-24 text-center">
+        <span className="eyebrow text-muted-foreground">Colophon</span>
+        <h2 className="mt-6 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
           Ready when you are.
         </h2>
-        <p className="mt-3 text-muted-foreground">
+        <p className="serif-italic mx-auto mt-4 max-w-md text-lg text-muted-foreground">
           Pick a category, set the difficulty, and start in under thirty seconds.
         </p>
-        <Button size="lg" className="mt-8" asChild>
-          <Link href="/interview">
-            Start a session
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+        <div className="mt-10 flex justify-center text-muted-foreground/40">
+          <HairlineRule className="h-2 w-48" />
+        </div>
+        <Button size="lg" className="mt-10" asChild>
+          <Link href="/interview">Begin a session</Link>
         </Button>
       </div>
     </section>

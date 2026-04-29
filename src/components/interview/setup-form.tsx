@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -18,9 +17,9 @@ import { Textarea } from "@/components/ui/textarea";
 import type { Category, Difficulty, InterviewConfig } from "@/lib/types";
 
 const CATEGORY_OPTIONS: { value: Category; label: string; hint: string }[] = [
-  { value: "behavioral", label: "Behavioral", hint: "STAR-format past experience" },
-  { value: "case", label: "Case", hint: "Strategy / product scenarios" },
-  { value: "situational", label: "Situational", hint: "Workplace dilemmas + judgment" },
+  { value: "behavioral", label: "Behavioral", hint: "STAR · past experience" },
+  { value: "case", label: "Case", hint: "Strategy · scenarios" },
+  { value: "situational", label: "Situational", hint: "Judgment · dilemmas" },
 ];
 
 const DIFFICULTY_OPTIONS: { value: Difficulty; label: string }[] = [
@@ -54,15 +53,16 @@ export function SetupForm({ onSubmit, isLoading }: SetupFormProps) {
   return (
     <Card className="mx-auto w-full max-w-2xl">
       <CardHeader>
-        <CardTitle className="text-2xl">Set up your session</CardTitle>
+        <span className="eyebrow text-muted-foreground">Plate I</span>
+        <CardTitle className="text-3xl">Compose your session</CardTitle>
         <CardDescription>
-          Pick a question style, difficulty, and (optionally) paste a job
-          description to tailor every question to a specific role.
+          Choose a question style and difficulty. Optionally paste a job description
+          to tailor every prompt to a specific role.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-8">
-        <div className="space-y-3">
-          <Label className="text-base">Question type</Label>
+      <CardContent className="space-y-10">
+        <div className="space-y-4">
+          <Label>Question type</Label>
           <RadioGroup
             value={category}
             onValueChange={(v) => setCategory(v as Category)}
@@ -72,13 +72,13 @@ export function SetupForm({ onSubmit, isLoading }: SetupFormProps) {
               <label
                 key={opt.value}
                 htmlFor={`cat-${opt.value}`}
-                className="flex cursor-pointer flex-col gap-1 rounded-lg border p-4 hover:border-primary/40 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5"
+                className="flex cursor-pointer flex-col gap-2 border border-border p-4 transition-colors hover:border-foreground has-[[data-state=checked]]:border-foreground has-[[data-state=checked]]:bg-foreground/[0.03]"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <RadioGroupItem id={`cat-${opt.value}`} value={opt.value} />
-                  <span className="text-sm font-medium">{opt.label}</span>
+                  <span className="font-serif text-base">{opt.label}</span>
                 </div>
-                <span className="pl-6 text-xs text-muted-foreground">
+                <span className="eyebrow text-muted-foreground">
                   {opt.hint}
                 </span>
               </label>
@@ -86,8 +86,8 @@ export function SetupForm({ onSubmit, isLoading }: SetupFormProps) {
           </RadioGroup>
         </div>
 
-        <div className="space-y-3">
-          <Label className="text-base">Difficulty</Label>
+        <div className="space-y-4">
+          <Label>Difficulty</Label>
           <RadioGroup
             value={difficulty}
             onValueChange={(v) => setDifficulty(v as Difficulty)}
@@ -97,17 +97,17 @@ export function SetupForm({ onSubmit, isLoading }: SetupFormProps) {
               <label
                 key={opt.value}
                 htmlFor={`diff-${opt.value}`}
-                className="flex cursor-pointer items-center gap-2 rounded-lg border p-3 hover:border-primary/40 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5"
+                className="flex cursor-pointer items-center gap-2.5 border border-border p-3.5 transition-colors hover:border-foreground has-[[data-state=checked]]:border-foreground has-[[data-state=checked]]:bg-foreground/[0.03]"
               >
                 <RadioGroupItem id={`diff-${opt.value}`} value={opt.value} />
-                <span className="text-sm font-medium">{opt.label}</span>
+                <span className="font-serif text-base">{opt.label}</span>
               </label>
             ))}
           </RadioGroup>
         </div>
 
-        <div className="space-y-3">
-          <Label className="text-base">Number of questions</Label>
+        <div className="space-y-4">
+          <Label>Number of questions</Label>
           <RadioGroup
             value={String(count)}
             onValueChange={(v) => setCount(Number(v))}
@@ -117,10 +117,12 @@ export function SetupForm({ onSubmit, isLoading }: SetupFormProps) {
               <label
                 key={c}
                 htmlFor={`count-${c}`}
-                className="flex cursor-pointer items-center gap-2 rounded-lg border p-3 hover:border-primary/40 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5"
+                className="flex cursor-pointer items-center gap-2.5 border border-border p-3.5 transition-colors hover:border-foreground has-[[data-state=checked]]:border-foreground has-[[data-state=checked]]:bg-foreground/[0.03]"
               >
                 <RadioGroupItem id={`count-${c}`} value={String(c)} />
-                <span className="text-sm font-medium">{c} questions</span>
+                <span className="font-serif text-base">
+                  {c} <span className="serif-italic text-muted-foreground">questions</span>
+                </span>
               </label>
             ))}
           </RadioGroup>
@@ -128,10 +130,13 @@ export function SetupForm({ onSubmit, isLoading }: SetupFormProps) {
 
         <div className="space-y-3">
           <div className="flex items-baseline justify-between">
-            <Label htmlFor="jd" className="text-base">
-              Job description <span className="text-muted-foreground">(optional)</span>
+            <Label htmlFor="jd">
+              Job description{" "}
+              <span className="serif-italic normal-case tracking-normal text-muted-foreground">
+                (optional)
+              </span>
             </Label>
-            <span className="text-xs text-muted-foreground">
+            <span className="eyebrow text-muted-foreground">
               {jobDescription.length} / 10,000
             </span>
           </div>
@@ -139,15 +144,14 @@ export function SetupForm({ onSubmit, isLoading }: SetupFormProps) {
             id="jd"
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value.slice(0, 10_000))}
-            placeholder="Paste the full job description here. Questions will be tailored to its responsibilities, required skills, and seniority."
-            className="min-h-[140px]"
+            placeholder="Paste the full job description. Each question will be tailored to its responsibilities, required skills, and seniority…"
+            className="min-h-[160px]"
           />
         </div>
       </CardContent>
       <CardFooter className="justify-end">
         <Button size="lg" onClick={handleSubmit} disabled={isLoading}>
-          <Sparkles className="h-4 w-4" />
-          {isLoading ? "Generating questions…" : "Generate questions"}
+          {isLoading ? "Composing…" : "Generate questions"}
         </Button>
       </CardFooter>
     </Card>

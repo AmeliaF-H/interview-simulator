@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -37,24 +36,21 @@ export function AnswerInput({ question, isSubmitting, onSubmit }: AnswerInputPro
       (mode === "multiple_choice" && !!choice));
 
   return (
-    <Card className="border-muted-foreground/10">
-      <CardContent className="pt-6">
-        <Tabs
-          value={mode}
-          onValueChange={(v) => setMode(v as AnswerMode)}
-        >
-          <TabsList className="grid w-full grid-cols-2 sm:w-fit">
-            <TabsTrigger value="free_text">Write answer</TabsTrigger>
-            <TabsTrigger value="multiple_choice">Multiple choice</TabsTrigger>
+    <Card>
+      <CardContent className="pt-7">
+        <Tabs value={mode} onValueChange={(v) => setMode(v as AnswerMode)}>
+          <TabsList>
+            <TabsTrigger value="free_text">Compose</TabsTrigger>
+            <TabsTrigger value="multiple_choice">Choose</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="free_text" className="space-y-3">
+          <TabsContent value="free_text" className="space-y-4">
             <div className="flex items-baseline justify-between">
-              <p className="text-sm text-muted-foreground">
-                Type your answer below. For behavioral questions, structure with
+              <p className="serif-italic text-sm text-muted-foreground">
+                Write as you would speak. For behavioral prompts, structure with
                 Situation → Task → Action → Result.
               </p>
-              <span className="text-xs text-muted-foreground">
+              <span className="eyebrow text-muted-foreground">
                 {freeText.length} chars
               </span>
             </div>
@@ -62,15 +58,15 @@ export function AnswerInput({ question, isSubmitting, onSubmit }: AnswerInputPro
               value={freeText}
               onChange={(e) => setFreeText(e.target.value)}
               placeholder="Walk through your answer as you would in a live interview…"
-              className="min-h-[200px]"
+              className="min-h-[220px]"
               disabled={isSubmitting}
             />
           </TabsContent>
 
-          <TabsContent value="multiple_choice" className="space-y-3">
-            <p className="text-sm text-muted-foreground">
-              Pick the response approach you&apos;d take. Each option is a
-              different strategy — none is obviously right.
+          <TabsContent value="multiple_choice" className="space-y-4">
+            <p className="serif-italic text-sm text-muted-foreground">
+              Pick the response strategy you&apos;d take. Each option is a
+              different approach — none is obviously right.
             </p>
             <RadioGroup
               value={choice}
@@ -81,29 +77,21 @@ export function AnswerInput({ question, isSubmitting, onSubmit }: AnswerInputPro
                 <label
                   key={i}
                   htmlFor={`mc-${i}`}
-                  className="flex cursor-pointer items-start gap-3 rounded-lg border p-4 hover:border-primary/40 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5"
+                  className="flex cursor-pointer items-start gap-4 border border-border p-4 transition-colors hover:border-foreground has-[[data-state=checked]]:border-foreground has-[[data-state=checked]]:bg-foreground/[0.03]"
                 >
-                  <RadioGroupItem id={`mc-${i}`} value={opt} className="mt-1" />
-                  <span className="text-sm leading-relaxed">{opt}</span>
+                  <RadioGroupItem id={`mc-${i}`} value={opt} className="mt-1.5" />
+                  <span className="font-serif text-base leading-relaxed">
+                    {opt}
+                  </span>
                 </label>
               ))}
             </RadioGroup>
           </TabsContent>
         </Tabs>
 
-        <div className="mt-6 flex justify-end">
+        <div className="mt-8 flex justify-end">
           <Button onClick={submit} disabled={!canSubmit} size="lg">
-            {isSubmitting ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Analyzing…
-              </>
-            ) : (
-              <>
-                <Send className="h-4 w-4" />
-                Submit answer
-              </>
-            )}
+            {isSubmitting ? "Reading…" : "Submit answer"}
           </Button>
         </div>
       </CardContent>
